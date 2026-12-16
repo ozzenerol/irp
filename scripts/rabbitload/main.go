@@ -251,11 +251,11 @@ func lanAddress() string {
 	return ""
 }
 
-// proxy.listen_port from the repo's rabbitmq-config.json, found by walking up from here.
+// proxy.listen_port from the repo's config/rabbitmq-config.json, found by walking up from here.
 func configPort() int {
 	dir, _ := os.Getwd()
 	for {
-		data, err := os.ReadFile(filepath.Join(dir, "rabbitmq-config.json"))
+		data, err := os.ReadFile(filepath.Join(dir, "config", "rabbitmq-config.json"))
 		if err == nil {
 			var cfg struct {
 				Proxy struct {

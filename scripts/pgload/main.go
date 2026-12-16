@@ -232,11 +232,11 @@ func lanAddress() string {
 	return ""
 }
 
-// proxy.listen_port from the repo's postgres-config.json, found by walking up from here.
+// proxy.listen_port from the repo's config/postgres-config.json, found by walking up from here.
 func configPort() int {
 	dir, _ := os.Getwd()
 	for {
-		data, err := os.ReadFile(filepath.Join(dir, "postgres-config.json"))
+		data, err := os.ReadFile(filepath.Join(dir, "config", "postgres-config.json"))
 		if err == nil {
 			var cfg struct {
 				Proxy struct {

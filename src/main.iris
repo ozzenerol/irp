@@ -19,10 +19,9 @@ i32 main() {
     log.info("using {cfg.proxy.cores} cores")
 
     server.Server *srv = server.newServer(cfg)
-    srv.start()
+    defer free(srv)
 
-    free(cfg)
-    free(srv)
+    srv.start()
 
     os.exit(0)
 }

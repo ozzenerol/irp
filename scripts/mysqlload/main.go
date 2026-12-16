@@ -231,11 +231,11 @@ func lanAddress() string {
 	return ""
 }
 
-// proxy.listen_port from the repo's mysql-config.json, found by walking up from here.
+// proxy.listen_port from the repo's config/mysql-config.json, found by walking up from here.
 func configPort() int {
 	dir, _ := os.Getwd()
 	for {
-		data, err := os.ReadFile(filepath.Join(dir, "mysql-config.json"))
+		data, err := os.ReadFile(filepath.Join(dir, "config", "mysql-config.json"))
 		if err == nil {
 			var cfg struct {
 				Proxy struct {

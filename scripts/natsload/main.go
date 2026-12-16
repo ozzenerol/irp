@@ -209,11 +209,11 @@ func lanAddress() string {
 	return ""
 }
 
-// proxy.listen_port from the repo's nats-config.json, found by walking up from here.
+// proxy.listen_port from the repo's config/nats-config.json, found by walking up from here.
 func configPort() int {
 	dir, _ := os.Getwd()
 	for {
-		data, err := os.ReadFile(filepath.Join(dir, "nats-config.json"))
+		data, err := os.ReadFile(filepath.Join(dir, "config", "nats-config.json"))
 		if err == nil {
 			var cfg struct {
 				Proxy struct {

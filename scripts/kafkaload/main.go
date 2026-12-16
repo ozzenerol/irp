@@ -209,11 +209,11 @@ func lanAddress() string {
 	return ""
 }
 
-// proxy.listen_port from the repo's kafka-config.json, found by walking up from here.
+// proxy.listen_port from the repo's config/kafka-config.json, found by walking up from here.
 func configPort() int {
 	dir, _ := os.Getwd()
 	for {
-		data, err := os.ReadFile(filepath.Join(dir, "kafka-config.json"))
+		data, err := os.ReadFile(filepath.Join(dir, "config", "kafka-config.json"))
 		if err == nil {
 			var cfg struct {
 				Proxy struct {
